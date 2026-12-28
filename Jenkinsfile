@@ -44,5 +44,31 @@ pipeline {
                 sh 'docker build -t habit-tracker:${BUILD_NUMBER} .'
             }
         }
+
+        stage('Docker Push') {
+            steps {
+                withCredentials([
+                    usernamePassword(
+                        credentialsId: 'dockerhub-credentials',
+                        usernameVariable: 'DOCKER_USERNAME',
+                        passwordVariable: 'DOCKER_TOKEN'
+                    )
+                ]) {
+                    sh '''
+                        set +x
+                        export DOCKER_CONFIG="$(mktemp -d)"
+                        trap 'rm -rf "$DOCKER_CONFIG"' EXIT
+
+                        echo "$DOCKER_TOKEN" | docker login -u "$DOCKER_USERNAME" --password-stdin
+
+                        docker tag habit-tracker:${BUILD_NUMBER} ${DOCKER_USERNAME}/habit-tracker:${BUILD_NUMBER}
+
+                        docker push ${DOCKER_USERNAME}/habit-tracker:${BUILD_NUMBER}
+
+                        docker logout
+                    '''
+                }
+            }
+        }
     }
 }
