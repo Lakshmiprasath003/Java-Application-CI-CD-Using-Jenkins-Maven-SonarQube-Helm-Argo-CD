@@ -1,7 +1,10 @@
 
 pipeline {
     agent any
-    tools { maven 'Maven3' }
+
+    tools {
+        maven 'Maven3'
+    }
 
     stages {
         stage('Checkout') {
@@ -25,7 +28,7 @@ pipeline {
         stage('SonarQube Analysis') {
             steps {
                 withSonarQubeEnv('SonarQube') {
-                   sh 'mvn sonar:sonar -Dsonar.qualitygate.wait=true -Dsonar.qualitygate.timeout=300'
+                    sh 'mvn sonar:sonar -Dsonar.qualitygate.wait=true -Dsonar.qualitygate.timeout=300'
                 }
             }
         }
@@ -33,6 +36,12 @@ pipeline {
         stage('Package Application') {
             steps {
                 sh 'mvn package -DskipTests'
+            }
+        }
+
+        stage('Docker Build') {
+            steps {
+                sh 'docker build -t habit-tracker:${BUILD_NUMBER} .'
             }
         }
     }
