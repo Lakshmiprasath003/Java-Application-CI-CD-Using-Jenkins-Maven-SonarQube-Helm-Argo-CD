@@ -97,35 +97,41 @@ flowchart TD
 ```
 
 
+
 ## CI/CD Workflow
 
-```text
-GitHub (Source Code)
-        ↓
-Jenkins (Continuous Integration)
-        ↓
-Maven Build & Unit Testing
-        ↓
-SonarQube Analysis & Quality Gate
-        ↓
-Application Packaging
-        ↓
-Docker Image Build & Versioning
-        ↓
-Docker Hub (Container Registry)
-        ↓
-Update Helm Values
-        ↓
-Git Commit & Push
-        ↓
-Argo CD (GitOps Continuous Deployment)
-        ↓
-Kubernetes Rolling Deployment
-        ↓
-LoadBalancer Service
-        ↓
-Habit Tracker Application
+```mermaid
+flowchart TD
+    A[GitHub Source Code] --> B[Jenkins CI Pipeline]
+    B --> C[Maven Build and Unit Testing]
+    C --> D[SonarQube Analysis]
+    D --> E{Quality Gate}
+    E -->|Passed| F[Application Packaging]
+    E -->|Failed| X[Stop Pipeline]
+    F --> G[Docker Build]
+    G --> H[Docker Hub]
+    H --> I[Update Helm Values]
+    I --> J[GitHub Commit and Push]
+    J --> K[Argo CD Auto Sync]
+    K --> L[Kubernetes Deployment]
+    L --> M[LoadBalancer Service]
+    M --> N[Habit Tracker Application]
+
+    classDef github fill:#24292e,color:#fff
+    classDef ci fill:#d33833,color:#fff
+    classDef docker fill:#2496ed,color:#fff
+    classDef argo fill:#ef7b4d,color:#fff
+    classDef kubernetes fill:#326ce5,color:#fff
+    classDef success fill:#16a34a,color:#fff
+
+    class A,J github
+    class B ci
+    class G,H docker
+    class K argo
+    class L,M kubernetes
+    class N success
 ```
+
 
 
 ## Repository Structure
