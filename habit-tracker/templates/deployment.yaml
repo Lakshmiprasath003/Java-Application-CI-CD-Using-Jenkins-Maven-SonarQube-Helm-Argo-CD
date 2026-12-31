@@ -59,6 +59,8 @@ spec:
           envFrom:
             - configMapRef:
                 name: {{ include "habit-tracker.fullname" . }}-config
+            - secretRef:
+                name: habit-tracker-secret
 
           ports:
             - name: http
