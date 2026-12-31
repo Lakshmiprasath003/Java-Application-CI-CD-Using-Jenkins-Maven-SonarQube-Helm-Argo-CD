@@ -98,38 +98,25 @@ flowchart TD
 
 
 
+
 ## CI/CD Workflow
 
 ```mermaid
-flowchart TD
-    A[GitHub Source Code] --> B[Jenkins CI Pipeline]
-    B --> C[Maven Build and Unit Testing]
-    C --> D[SonarQube Analysis]
-    D --> E{Quality Gate}
-    E -->|Passed| F[Application Packaging]
-    E -->|Failed| X[Stop Pipeline]
-    F --> G[Docker Build]
+graph TD
+    A[GitHub] --> B[Jenkins]
+    B --> C[Maven Build]
+    C --> D[Unit Testing]
+    D --> E[SonarQube]
+    E --> F{Quality Gate}
+    F -->|Passed| G[Docker Build]
+    F -->|Failed| X[Stop Pipeline]
     G --> H[Docker Hub]
     H --> I[Update Helm Values]
-    I --> J[GitHub Commit and Push]
-    J --> K[Argo CD Auto Sync]
-    K --> L[Kubernetes Deployment]
-    L --> M[LoadBalancer Service]
+    I --> J[GitHub]
+    J --> K[Argo CD]
+    K --> L[Kubernetes]
+    L --> M[LoadBalancer]
     M --> N[Habit Tracker Application]
-
-    classDef github fill:#24292e,color:#fff
-    classDef ci fill:#d33833,color:#fff
-    classDef docker fill:#2496ed,color:#fff
-    classDef argo fill:#ef7b4d,color:#fff
-    classDef kubernetes fill:#326ce5,color:#fff
-    classDef success fill:#16a34a,color:#fff
-
-    class A,J github
-    class B ci
-    class G,H docker
-    class K argo
-    class L,M kubernetes
-    class N success
 ```
 
 
