@@ -96,21 +96,37 @@ flowchart TD
 
 ```
 
+
 ## CI/CD Workflow
 
-1. Jenkins retrieves the application source code from GitHub.
-2. Maven compiles the Java application and executes tests.
-3. SonarQube performs static code analysis.
-4. The Quality Gate is evaluated before proceeding.
-5. Docker builds a multi-stage container image.
-6. The image is versioned using the Jenkins build number.
-7. The versioned image is pushed to Docker Hub.
-8. Jenkins updates the image tag in Helm values.yaml.
-9. Jenkins commits and pushes the deployment configuration to GitHub.
-10. Argo CD detects the configuration change and synchronizes Kubernetes.
-11. Kubernetes performs a rolling update.
+```text
+GitHub (Source Code)
+        ↓
+Jenkins (Continuous Integration)
+        ↓
+Maven Build & Unit Testing
+        ↓
+SonarQube Analysis & Quality Gate
+        ↓
+Application Packaging
+        ↓
+Docker Image Build & Versioning
+        ↓
+Docker Hub (Container Registry)
+        ↓
+Update Helm Values
+        ↓
+Git Commit & Push
+        ↓
+Argo CD (GitOps Continuous Deployment)
+        ↓
+Kubernetes Rolling Deployment
+        ↓
+LoadBalancer Service
+        ↓
+Habit Tracker Application
+```
 
-Jenkins handles Continuous Integration, while Argo CD manages Continuous Deployment. Jenkins does not directly deploy resources using kubectl.
 
 ## Repository Structure
 
